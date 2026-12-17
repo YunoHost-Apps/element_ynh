@@ -5,7 +5,7 @@ name = "Element"
 description.en = "Web client for Matrix"
 description.fr = "Client Web pour Matrix"
 
-version = "1.12.36~ynh1"
+version = "1.12.38~ynh1"
 
 maintainers = ["Josué Tille"]
 
@@ -56,8 +56,8 @@ ram.runtime = "0M"
     [resources.sources]
 
         [resources.sources.main]
-        url = "https://github.com/element-hq/element-web/releases/download/v1.12.36/element-v1.12.36.tar.gz"
-        sha256 = "505a513b5d7957ddec9d6a443b683ec0bf2cf550b9297f4efffb32bde770be48"
+        url = "https://github.com/element-hq/element-web/releases/download/v1.12.38/element-v1.12.38.tar.gz"
+        sha256 = "ecd24924da6c39a4d2bd73ec8855f710306435bb578705976fb8e8c8071e133c"
         autoupdate.strategy = "latest_github_release"
         autoupdate.asset = "^element-v.*.tar.gz$"
 
