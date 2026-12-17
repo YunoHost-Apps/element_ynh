@@ -5,7 +5,7 @@ name = "Element"
 description.en = "Web client for Matrix"
 description.fr = "Client Web pour Matrix"
 
-version = "1.11.109~ynh1"
+version = "1.12.38~ynh1"
 
 maintainers = ["Josué Tille"]
 
@@ -18,7 +18,7 @@ code = "https://github.com/element-hq/element-web"
 cpe = "cpe:2.3:a:matrix:element"
 
 [integration]
-yunohost = ">= 12.0.9"
+yunohost = ">= 12.1.40"
 helpers_version = "2.1"
 architectures = "all"
 multi_instance = true
@@ -56,8 +56,8 @@ ram.runtime = "0M"
     [resources.sources]
 
         [resources.sources.main]
-        url = "https://github.com/element-hq/element-web/releases/download/v1.11.109/element-v1.11.109.tar.gz"
-        sha256 = "d48e967ac9ff598ab394a7cd06a9a7b33af9815036d9c4dbbec0a5f4fb8ca69d"
+        url = "https://github.com/element-hq/element-web/releases/download/v1.12.38/element-v1.12.38.tar.gz"
+        sha256 = "ecd24924da6c39a4d2bd73ec8855f710306435bb578705976fb8e8c8071e133c"
         autoupdate.strategy = "latest_github_release"
         autoupdate.asset = "^element-v.*.tar.gz$"
 
@@ -72,8 +72,10 @@ ram.runtime = "0M"
     # Need to allow access freely to /bundles because for somes request the authentication (from ssowat) are not send
     # By example the usercontent.js file is not requested with any cookie header when we try to download an attachment
     # And so without this the request will be redirected on the SSO portail which break attachment download
+    # And same for widgets
     bundles.url = "/bundles"
-    bundles.label = "Bundles resources"
+    bundles.additional_urls = ["/widgets"]
+    bundles.label = "Bundles and widgets resources"
     bundles.allowed = "visitors"
     bundles.auth_header = false
     bundles.show_tile = false
